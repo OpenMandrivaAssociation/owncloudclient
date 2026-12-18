@@ -4,13 +4,13 @@
 %define	devname %mklibname owncloudsync -d
 
 %define	oname	ownCloud
-%define	vversion 7.1.0
+%define	vversion 7.2.0
 
 Summary:	The ownCloud Client
 Name:		owncloudclient
-Version:	7.1.0.19041
-Release:	2
-License:	GPLv2+
+Version:	7.2.0.20063
+Release:	1
+License:	GPL-2.0-or-later
 Group:	Archiving/Backup
 Url:		https://owncloud.org
 Source0:	https://download.owncloud.com/desktop/ownCloud/stable/%{version}/source/%{oname}-%{version}.tar.xz
@@ -20,18 +20,18 @@ BuildRequires:	doxygen
 BuildRequires:	git
 BuildRequires:	graphviz
 BuildRequires:	libre-graph-api-cpp-qt-client >= 1.0.4
-BuildRequires:make
+BuildRequires:	make
 BuildRequires:	python-sphinx
 BuildRequires:	iniparser-devel >= 3.1
 BuildRequires:	stdc++-devel
 BuildRequires:	cmake(ECM) >= 6.0.0
 BuildRequires:	cmake(KDSingleApplication-qt6)
-BuildRequires:	cmake(LibreGraphAPI)
+BuildRequires:	cmake(LibreGraphAPI) >= 1.0.4
 BuildRequires:	cmake(Qt6Concurrent)
-BuildRequires:	cmake(Qt6Core) >= 6.8.0
+BuildRequires:	cmake(Qt6Core) >= 6.12.0
 BuildRequires:	cmake(Qt6DBus)
 BuildRequires:	cmake(Qt6Gui)
-BuildRequires:	cmake(Qt6Keychain)
+BuildRequires:	cmake(Qt6Keychain) >= 0.13
 BuildRequires:	cmake(Qt6LinguistTools)
 BuildRequires:	cmake(Qt6Network)
 BuildRequires:	cmake(Qt6PrintSupport)
@@ -52,7 +52,7 @@ BuildRequires:	pkgconfig(openssl) >= 1.0.0
 BuildRequires:	pkgconfig(smbclient)
 BuildRequires:	pkgconfig(sqlite3) >= 3.9.0
 BuildRequires:	pkgconfig(zlib)
-Requires:	%{libname} = %{EVRD}
+Requires:		%{libname} = %{EVRD}
 %rename	%{_lib}owncloud_csync
 %rename	ocsync
 %rename	mirall
@@ -65,7 +65,7 @@ Server with your computer.
 %license COPYING
 %doc CHANGELOG.md README.md
 #config(noreplace) %%{_sysconfdir}/ownCloud/sync-exclude.lst
-%{_sysconfdir}/%{name}/%{oname}/sync-exclude.lst
+#{_sysconfdir}/%%{name}/%%{oname}/sync-exclude.lst
 %{_bindir}/owncloud
 #{_bindir}/owncloudcmd
 %{_datadir}/applications/owncloud.desktop
@@ -129,12 +129,15 @@ This package contains development files for %{name}.
 %{_libdir}/libownCloudLibSync.so
 %{_libdir}/libownCloudResources.so
 %{_libdir}/cmake/%{oname}/
-%{_datadir}/mime/packages/owncloud.xml
+#{_datadir}/mime/packages/%%{name}.xml
 
 #-----------------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n ownCloud-7.1.0.19041
+%autosetup -p1 -n %{oname}-%{version}
+
+# Fix FSF address
+sed -i 's/51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA/31 Milk Street, # 960789, Boston, MA 02196, USA/g' COPYING
 
 
 %build
